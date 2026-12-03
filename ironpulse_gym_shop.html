@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRONPULSE GYM & SHOP | Forge Your Ultimate Self</title>
+    
+    <!-- Google Fonts: Oswald for high-impact athletic headings, Inter for clean UI & body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons for crisp athletic & UI icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0D10',
+                        surface: '#14181F',
+                        surfaceHover: '#1C222B',
+                        lime: {
+                            DEFAULT: '#CCFF00',
+                            hover: '#B5E600',
+                            glow: 'rgba(204, 255, 0, 0.25)'
+                        },
+                        ember: {
+                            DEFAULT: '#FF4D00',
+                            hover: '#E04400'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Oswald', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar & utility styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0D10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272E3A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #CCFF00;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
+            color: transparent;
+        }
+        .lime-glow {
+            box-shadow: 0 0 25px rgba(204, 255, 0, 0.25);
+        }
+        .lime-glow:hover {
+            box-shadow: 0 0 35px rgba(204, 255, 0, 0.45);
+        }
+        .page-view {
+            display: none;
+        }
+        .page-view.active {
+            display: block;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-gray-100 font-sans antialiased selection:bg-lime selection:text-obsidian overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 group text-left focus:outline-none">
+                    <div class="w-10 h-10 rounded-lg bg-lime flex items-center justify-center text-obsidian font-display font-bold text-2xl transform group-hover:rotate-6 transition-transform">
+                        <i class="ph-bold ph-barbell"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-2xl tracking-wider text-white block leading-none">IRON<span class="text-lime">PULSE</span></span>
+                        <span class="text-[10px] tracking-[0.25em] text-gray-400 uppercase font-semibold">Gym & Pro Shop</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" id="desktop-nav">
+                    <button onclick="navigateTo('home')" data-page="home" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider transition-all text-lime bg-white/5">Home</button>
+                    <button onclick="navigateTo('about')" data-page="about" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition-all">About Us</button>
+                    <button onclick="navigateTo('services')" data-page="services" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition-all">Services & Shop</button>
+                    <button onclick="navigateTo('gallery')" data-page="gallery" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition-all">Gallery</button>
+                    <button onclick="navigateTo('contact')" data-page="contact" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition-all">Contact Us</button>
+                </nav>
+
+                <!-- Right Actions: Cart & CTA -->
+                <div class="flex items-center gap-3">
+                    <!-- Shopping Cart Trigger -->
+                    <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-white/10 text-white transition-all group" aria-label="Open Shopping Cart">
+                        <i class="ph-bold ph-shopping-bag text-xl group-hover:text-lime transition-colors"></i>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-lime text-obsidian text-xs font-bold flex items-center justify-center shadow-md">0</span>
+                    </button>
+
+                    <!-- Desktop Join CTA -->
+                    <button onclick="navigateTo('contact')" class="hidden sm:inline-flex items-center gap-2 bg-lime hover:bg-lime-hover text-obsidian font-display font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl text-sm transition-all lime-glow">
+                        <span>Free Pass</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-surface border border-white/10 text-gray-200 hover:text-lime focus:outline-none" aria-label="Toggle Menu">
+                        <i id="mobile-menu-icon" class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <button onclick="navigateTo('home')" data-page="home" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl font-semibold uppercase tracking-wider text-sm text-lime bg-white/5">Home</button>
+            <button onclick="navigateTo('about')" data-page="about" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl font-semibold uppercase tracking-wider text-sm text-gray-300">About Us</button>
+            <button onclick="navigateTo('services')" data-page="services" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl font-semibold uppercase tracking-wider text-sm text-gray-300">Services & Shop</button>
+            <button onclick="navigateTo('gallery')" data-page="gallery" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl font-semibold uppercase tracking-wider text-sm text-gray-300">Gallery</button>
+            <button onclick="navigateTo('contact')" data-page="contact" class="mobile-nav-link block w-full text-left px-4 py-3 rounded-xl font-semibold uppercase tracking-wider text-sm text-gray-300">Contact Us</button>
+            <div class="pt-2">
+                <button onclick="navigateTo('contact')" class="w-full bg-lime text-obsidian font-display font-bold uppercase tracking-wider py-3 rounded-xl text-center">Claim 3-Day Free Pass</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT VIEWS ==================== -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- PAGE 1: HOME                                              -->
+        <!-- ========================================================= -->
+        <section id="page-home" class="page-view active">
+            <!-- Hero Section -->
+            <div class="relative min-h-[85vh] flex items-center overflow-hidden border-b border-white/10">
+                <!-- Background Image with Dark Gradient Overlay -->
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80" 
+                         onerror="this.src='https://placehold.co/1920x1080/0B0D10/CCFF00?text=IRONPULSE+GYM'" 
+                         alt="Dark luxury gym interior" 
+                         class="w-full h-full object-cover object-center opacity-40 scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+                </div>
+
+                <!-- Hero Content -->
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                    <div class="max-w-3xl space-y-6 animate-slide-up">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 border border-lime/30 text-lime text-xs font-bold uppercase tracking-widest">
+                            <span class="w-2 h-2 rounded-full bg-lime animate-pulse"></span>
+                            24/7 Elite Performance Facility & Pro Store
+                        </div>
+
+                        <h1 class="font-display font-bold text-5xl sm:text-7xl lg:text-8xl uppercase leading-[0.95] tracking-tight text-white">
+                            DEFY LIMITS. <br>
+                            <span class="text-lime">FORGE POWER.</span>
+                        </h1>
+
+                        <p class="text-gray-300 text-lg sm:text-xl max-w-xl leading-relaxed font-normal">
+                            Experience industrial-grade strength equipment, science-backed coaching, and high-performance supplements & apparel engineered for relentless athletes.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-4">
+                            <button onclick="navigateTo('services', 'services-tab')" class="px-8 py-4 rounded-xl bg-lime hover:bg-lime-hover text-obsidian font-display font-bold text-lg uppercase tracking-wider transition-all lime-glow flex items-center gap-2">
+                                <span>Join Now</span>
+                                <i class="ph-bold ph-lightning"></i>
+                            </button>
+                            <button onclick="navigateTo('services', 'shop-tab')" class="px-8 py-4 rounded-xl bg-surface hover:bg-surfaceHover text-white border border-white/15 hover:border-lime/50 font-display font-bold text-lg uppercase tracking-wider transition-all flex items-center gap-2">
+                                <i class="ph-bold ph-shopping-bag text-lime"></i>
+                                <span>Explore Gear</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Strip -->
+            <div class="bg-surface border-b border-white/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:text-left">
+                        <div class="border-l-2 border-lime pl-4">
+                            <div class="font-display font-bold text-4xl sm:text-5xl text-white">25,000</div>
+                            <div class="text-xs uppercase tracking-widest text-gray-400 mt-1">Sq. Ft. Training Arena</div>
+                        </div>
+                        <div class="border-l-2 border-ember pl-4">
+                            <div class="font-display font-bold text-4xl sm:text-5xl text-white">120+</div>
+                            <div class="text-xs uppercase tracking-widest text-gray-400 mt-1">Calibrated Machines & Racks</div>
+                        </div>
+                        <div class="border-l-2 border-lime pl-4">
+                            <div class="font-display font-bold text-4xl sm:text-5xl text-white">18</div>
+                            <div class="text-xs uppercase tracking-widest text-gray-400 mt-1">Certified Pro Coaches</div>
+                        </div>
+                        <div class="border-l-2 border-ember pl-4">
+                            <div class="font-display font-bold text-4xl sm:text-5xl text-white">24/7</div>
+                            <div class="text-xs uppercase tracking-widest text-gray-400 mt-1">Biometric Member Access</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Membership Tiers -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-lime font-bold uppercase tracking-widest text-xs">Memberships</span>
+                        <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-white mt-1">Choose Your Battleground</h2>
+                    </div>
+                    <button onclick="navigateTo('services', 'services-tab')" class="text-lime hover:underline font-semibold text-sm flex items-center gap-1">
+                        Compare all training plans <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Tier 1 -->
+                    <div class="bg-surface rounded-2xl p-8 border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="text-gray-400 font-display uppercase tracking-wider text-lg">Essential</div>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="font-display font-bold text-5xl text-white">$49</span>
+                                <span class="text-gray-400 text-sm">/month</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-3">Full 24/7 floor access for self-driven lifters and cardio athletes.</p>
+                            <ul class="mt-6 space-y-3 text-sm text-gray-300">
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-lime"></i> Unlimited 24/7 Gym Access</li>
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-lime"></i> Olympic Lifting & Turf Zones</li>
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-lime"></i> Locker Room & Infrared Sauna</li>
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-lime"></i> 10% Off IronPulse Pro Shop</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectMembership('Essential ($49/mo)')" class="mt-8 w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-display font-bold uppercase tracking-wider transition-all">Select Essential</button>
+                    </div>
+
+                    <!-- Tier 2 (Featured) -->
+                    <div class="bg-surface rounded-2xl p-8 border-2 border-lime relative flex flex-col justify-between shadow-2xl transform md:-translate-y-2">
+                        <div class="absolute -top-3.5 right-6 bg-lime text-obsidian font-display font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full">Most Popular</div>
+                        <div>
+                            <div class="text-lime font-display uppercase tracking-wider text-lg">Performance Pro</div>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="font-display font-bold text-5xl text-white">$89</span>
+                                <span class="text-gray-400 text-sm">/month</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-3">Unlimited high-intensity group classes plus body composition tracking.</p>
+                            <ul class="mt-6 space-y-3 text-sm text-gray-200">
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-lime"></i> Everything in Essential</li>
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-lime"></i> Unlimited HIIT, CrossFit & Boxing</li>
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-lime"></i> Monthly InBody 3D Scan</li>
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-lime"></i> 15% Off Supplements & Apparel</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectMembership('Performance Pro ($89/mo)')" class="mt-8 w-full py-3.5 rounded-xl bg-lime hover:bg-lime-hover text-obsidian font-display font-bold uppercase tracking-wider transition-all lime-glow">Start Pro Membership</button>
+                    </div>
+
+                    <!-- Tier 3 -->
+                    <div class="bg-surface rounded-2xl p-8 border border-white/10 hover:border-ember/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="text-ember font-display uppercase tracking-wider text-lg">Apex Athlete</div>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="font-display font-bold text-5xl text-white">$159</span>
+                                <span class="text-gray-400 text-sm">/month</span>
+                            </div>
+                            <p class="text-gray-400 text-sm mt-3">Complete 1-on-1 coaching, custom nutrition, and VIP recovery lounge.</p>
+                            <ul class="mt-6 space-y-3 text-sm text-gray-300">
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-ember"></i> Everything in Performance Pro</li>
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-ember"></i> 4x 1-on-1 Personal Training / Mo</li>
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-ember"></i> Custom Macro & Meal Blueprint</li>
+                                <li class="flex items-center gap-2.5"><i class="ph-bold ph-check-circle text-ember"></i> Cold Plunge & Cryo Recovery</li>
+                            </ul>
+                        </div>
+                        <button onclick="selectMembership('Apex Athlete ($159/mo)')" class="mt-8 w-full py-3.5 rounded-xl bg-white/10 hover:bg-ember hover:text-white text-white font-display font-bold uppercase tracking-wider transition-all">Go Apex</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Preview of Pro Shop Gear & Supplements -->
+            <div class="bg-surface/60 border-t border-white/10 py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                        <div>
+                            <span class="text-ember font-bold uppercase tracking-widest text-xs">IronPulse Pro Shop</span>
+                            <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-white mt-1">Fuel & Armory</h2>
+                        </div>
+                        <button onclick="navigateTo('services', 'shop-tab')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-lime hover:text-obsidian text-white font-display font-bold uppercase tracking-wider text-sm transition-all flex items-center gap-2 self-start md:self-auto">
+                            <span>Visit Full Store</span>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- 3 Featured Products rendered dynamically -->
+                    <div id="home-featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================= -->
+        <!-- PAGE 2: ABOUT US                                          -->
+        <!-- ========================================================= -->
+        <section id="page-about" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+                
+                <!-- Story & Philosophy Split -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <span class="text-lime font-bold uppercase tracking-widest text-xs">Our DNA</span>
+                        <h1 class="font-display font-bold text-4xl sm:text-6xl uppercase text-white leading-tight">
+                            BUILT FOR THOSE WHO <span class="text-lime">REFUSE AVERAGE.</span>
+                        </h1>
+                        <p class="text-gray-300 leading-relaxed text-lg">
+                            Founded in 2018 by competitive strength athletes and sports scientists, IRONPULSE was created to bridge the gap between gritty underground iron clubs and modern sports performance labs.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed">
+                            No gimmicks, no waiting for squat racks, and no under-dosed supplements. Every piece of equipment on our floor and every formula in our Pro Shop is tested by real athletes for measurable results.
+                        </p>
+
+                        <!-- Core Philosophy Pillars -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="bg-surface p-4 rounded-xl border border-white/10">
+                                <i class="ph-bold ph-fire text-2xl text-ember mb-2"></i>
+                                <h3 class="font-display font-bold uppercase text-white">Relentless Grit</h3>
+                                <p class="text-xs text-gray-400 mt-1">An atmosphere that demands your absolute best every session.</p>
+                            </div>
+                            <div class="bg-surface p-4 rounded-xl border border-white/10">
+                                <i class="ph-bold ph-atom text-2xl text-lime mb-2"></i>
+                                <h3 class="font-display font-bold uppercase text-white">Sports Science</h3>
+                                <p class="text-xs text-gray-400 mt-1">Biomechanics-driven training & clinically dosed nutrition.</p>
+                            </div>
+                            <div class="bg-surface p-4 rounded-xl border border-white/10">
+                                <i class="ph-bold ph-users-three text-2xl text-lime mb-2"></i>
+                                <h3 class="font-display font-bold uppercase text-white">Pack Mentality</h3>
+                                <p class="text-xs text-gray-400 mt-1">Zero ego. High accountability. A brotherhood & sisterhood of iron.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Facility Highlight Visual -->
+                    <div class="relative">
+                        <div class="rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1000&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/14181F/CCFF00?text=IRONPULSE+FACILITY'" 
+                                 alt="IronPulse Training Floor" 
+                                 class="w-full h-[460px] object-cover">
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-surface border border-lime/40 p-6 rounded-2xl shadow-xl hidden sm:block">
+                            <div class="font-display font-bold text-3xl text-lime">ELEIKO & ROGUE</div>
+                            <div class="text-xs text-gray-300 uppercase tracking-wider mt-1">Official Competition Calibrated Plates & Bars</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Facility Highlights Banner -->
+                <div class="bg-surface rounded-3xl p-8 sm:p-12 border border-white/10">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-ember font-bold uppercase tracking-widest text-xs">The Arsenal</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-5xl uppercase text-white mt-1">World-Class Zones</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="p-6 rounded-2xl bg-obsidian border border-white/5 hover:border-lime/40 transition-all">
+                            <span class="text-lime font-display font-bold text-xl">01 // IRON PIT</span>
+                            <h3 class="font-display font-bold text-xl text-white uppercase mt-2">Heavy Strength Zone</h3>
+                            <p class="text-sm text-gray-400 mt-2">16 competition power racks, deadlift platforms, and dumbbells up to 150 lbs.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-obsidian border border-white/5 hover:border-lime/40 transition-all">
+                            <span class="text-lime font-display font-bold text-xl">02 // TURF LAB</span>
+                            <h3 class="font-display font-bold text-xl text-white uppercase mt-2">50-Yard Sprint Turf</h3>
+                            <p class="text-sm text-gray-400 mt-2">Weighted prowler sleds, battle ropes, kettlebells, and plyometric rigs.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-obsidian border border-white/5 hover:border-lime/40 transition-all">
+                            <span class="text-lime font-display font-bold text-xl">03 // ENGINE ROOM</span>
+                            <h3 class="font-display font-bold text-xl text-white uppercase mt-2">Metabolic Conditioning</h3>
+                            <p class="text-sm text-gray-400 mt-2">Concept2 Rowers, SkiErgs, Assault AirBikes, and curved sprint treadmills.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-obsidian border border-white/5 hover:border-lime/40 transition-all">
+                            <span class="text-lime font-display font-bold text-xl">04 // CRYO & FUEL</span>
+                            <h3 class="font-display font-bold text-xl text-white uppercase mt-2">Recovery & Shake Bar</h3>
+                            <p class="text-sm text-gray-400 mt-2">38°F cold plunges, cedar infrared saunas, and fresh isolate protein shakes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certified Trainers Grid -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                        <div>
+                            <span class="text-lime font-bold uppercase tracking-widest text-xs">Elite Coaching Staff</span>
+                            <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-white mt-1">Meet Your Coaches</h2>
+                        </div>
+                        <p class="text-gray-400 text-sm max-w-md">CSCS-certified strength specialists, former Olympians, and sports nutritionists ready to engineer your transformation.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Trainer 1 -->
+                        <div class="bg-surface rounded-2xl overflow-hidden border border-white/10 group hover:border-lime/50 transition-all">
+                            <div class="h-72 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x500/14181F/FFFFFF?text=Coach+Marcus'" alt="Marcus Vance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-3 bg-lime text-obsidian text-xs font-bold uppercase px-2.5 py-1 rounded-md">Head of Strength</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-display font-bold text-2xl uppercase text-white">Marcus Vance</h3>
+                                <p class="text-xs text-gray-400 mt-1">CSCS • Powerlifting & Hypertrophy</p>
+                                <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
+                                    <div class="flex gap-2 text-gray-400">
+                                        <a href="#instagram" onclick="showToast('Opening @marcusvance_iron profile')" class="hover:text-lime"><i class="ph-bold ph-instagram-logo text-lg"></i></a>
+                                        <a href="#youtube" onclick="showToast('Opening Marcus Vance Training Channel')" class="hover:text-lime"><i class="ph-bold ph-youtube-logo text-lg"></i></a>
+                                    </div>
+                                    <button onclick="bookTrainer('Marcus Vance')" class="text-xs font-bold uppercase tracking-wider text-lime hover:underline flex items-center gap-1">
+                                        Book Session <i class="ph-bold ph-calendar-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trainer 2 -->
+                        <div class="bg-surface rounded-2xl overflow-hidden border border-white/10 group hover:border-lime/50 transition-all">
+                            <div class="h-72 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x500/14181F/FFFFFF?text=Coach+Elena'" alt="Elena Rostova" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-3 bg-ember text-white text-xs font-bold uppercase px-2.5 py-1 rounded-md">HIIT & Conditioning</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-display font-bold text-2xl uppercase text-white">Elena Rostova</h3>
+                                <p class="text-xs text-gray-400 mt-1">NASM-CPT • Metabolic & Athletic Agility</p>
+                                <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
+                                    <div class="flex gap-2 text-gray-400">
+                                        <a href="#instagram" onclick="showToast('Opening @elenafit_pulse profile')" class="hover:text-lime"><i class="ph-bold ph-instagram-logo text-lg"></i></a>
+                                        <a href="#tiktok" onclick="showToast('Opening Elena Rostova Reels')" class="hover:text-lime"><i class="ph-bold ph-tiktok-logo text-lg"></i></a>
+                                    </div>
+                                    <button onclick="bookTrainer('Elena Rostova')" class="text-xs font-bold uppercase tracking-wider text-lime hover:underline flex items-center gap-1">
+                                        Book Session <i class="ph-bold ph-calendar-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trainer 3 -->
+                        <div class="bg-surface rounded-2xl overflow-hidden border border-white/10 group hover:border-lime/50 transition-all">
+                            <div class="h-72 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x500/14181F/FFFFFF?text=Coach+Devon'" alt="Devon Brooks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-3 bg-lime text-obsidian text-xs font-bold uppercase px-2.5 py-1 rounded-md">CrossFit L3</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-display font-bold text-2xl uppercase text-white">Devon Brooks</h3>
+                                <p class="text-xs text-gray-400 mt-1">CF-L3 • Olympic Weightlifting & Gymnastics</p>
+                                <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
+                                    <div class="flex gap-2 text-gray-400">
+                                        <a href="#instagram" onclick="showToast('Opening @devon_wod profile')" class="hover:text-lime"><i class="ph-bold ph-instagram-logo text-lg"></i></a>
+                                    </div>
+                                    <button onclick="bookTrainer('Devon Brooks')" class="text-xs font-bold uppercase tracking-wider text-lime hover:underline flex items-center gap-1">
+                                        Book Session <i class="ph-bold ph-calendar-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Trainer 4 -->
+                        <div class="bg-surface rounded-2xl overflow-hidden border border-white/10 group hover:border-lime/50 transition-all">
+                            <div class="h-72 overflow-hidden relative">
+                                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80" onerror="this.src='https://placehold.co/400x500/14181F/FFFFFF?text=Coach+Maya'" alt="Dr. Maya Lin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent"></div>
+                                <span class="absolute bottom-3 left-3 bg-ember text-white text-xs font-bold uppercase px-2.5 py-1 rounded-md">Sports Nutrition</span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-display font-bold text-2xl uppercase text-white">Dr. Maya Lin</h3>
+                                <p class="text-xs text-gray-400 mt-1">PhD, RD • Body Recomposition & Macros</p>
+                                <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between">
+                                    <div class="flex gap-2 text-gray-400">
+                                        <a href="#instagram" onclick="showToast('Opening @drmayalin_fuel profile')" class="hover:text-lime"><i class="ph-bold ph-instagram-logo text-lg"></i></a>
+                                    </div>
+                                    <button onclick="bookTrainer('Dr. Maya Lin')" class="text-xs font-bold uppercase tracking-wider text-lime hover:underline flex items-center gap-1">
+                                        Book Consult <i class="ph-bold ph-calendar-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================= -->
+        <!-- PAGE 3: SERVICES & SHOP                                   -->
+        <!-- ========================================================= -->
+        <section id="page-services" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                
+                <!-- Header & Interactive Mode Switcher -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-lime font-bold uppercase tracking-widest text-xs">Performance & Gear</span>
+                    <h1 class="font-display font-bold text-4xl sm:text-6xl uppercase text-white mt-2">Training & Pro Shop</h1>
+                    <p class="text-gray-400 mt-3">Switch between elite coaching programs & memberships or stock up on lab-tested supplements, apparel, and lifting gear.</p>
+
+                    <!-- Primary Tab Switcher -->
+                    <div class="inline-flex p-1.5 rounded-2xl bg-surface border border-white/10 mt-8 shadow-xl">
+                        <button id="services-tab-btn" onclick="switchServiceShopTab('services-tab')" class="px-6 sm:px-8 py-3 rounded-xl font-display font-bold uppercase tracking-wider text-sm sm:text-base transition-all bg-lime text-obsidian shadow-md">
+                            <i class="ph-bold ph-barbell mr-1.5"></i> Training & Plans
+                        </button>
+                        <button id="shop-tab-btn" onclick="switchServiceShopTab('shop-tab')" class="px-6 sm:px-8 py-3 rounded-xl font-display font-bold uppercase tracking-wider text-sm sm:text-base transition-all text-gray-300 hover:text-white">
+                            <i class="ph-bold ph-shopping-bag mr-1.5"></i> Gym Pro Shop
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 1: TRAINING SERVICES & MEMBERSHIPS -->
+                <div id="services-tab" class="space-y-20 animate-fade-in">
+                    
+                    <!-- Training Disciplines Grid -->
+                    <div>
+                        <h2 class="font-display font-bold text-3xl uppercase text-white mb-6 border-l-4 border-lime pl-4">Specialized Training Programs</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-surface rounded-2xl p-6 border border-white/10 hover:border-lime/50 transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-xl bg-lime/10 text-lime flex items-center justify-center text-2xl mb-4">
+                                        <i class="ph-bold ph-person-arms-spread"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-2xl uppercase text-white">1-on-1 Personal Training</h3>
+                                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">Bespoke periodized strength & hypertrophy programming with real-time form correction and progressive overload tracking.</p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                                    <span class="text-lime font-bold text-sm">From $75 / session</span>
+                                    <button onclick="bookTrainer('Personal Training Inquiry')" class="text-xs font-bold uppercase text-white hover:text-lime">Inquire →</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-surface rounded-2xl p-6 border border-white/10 hover:border-ember/50 transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-xl bg-ember/10 text-ember flex items-center justify-center text-2xl mb-4">
+                                        <i class="ph-bold ph-heartbeat"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-2xl uppercase text-white">Metabolic HIIT Burn</h3>
+                                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">45-minute heart-rate monitored turf & ergometer intervals engineered to maximize EPOC calorie torch and stamina.</p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                                    <span class="text-ember font-bold text-sm">Daily 6AM – 7PM</span>
+                                    <button onclick="bookTrainer('HIIT Class Pass')" class="text-xs font-bold uppercase text-white hover:text-ember">Book Spot →</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-surface rounded-2xl p-6 border border-white/10 hover:border-lime/50 transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-xl bg-lime/10 text-lime flex items-center justify-center text-2xl mb-4">
+                                        <i class="ph-bold ph-trophy"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-2xl uppercase text-white">CrossFit & Functional</h3>
+                                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">High-skill Olympic lifting, kettlebell conditioning, and functional gymnastics scaled for beginners to Rx competitors.</p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                                    <span class="text-lime font-bold text-sm">Included in Pro+</span>
+                                    <button onclick="bookTrainer('CrossFit WOD Trial')" class="text-xs font-bold uppercase text-white hover:text-lime">Try WOD →</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-surface rounded-2xl p-6 border border-white/10 hover:border-ember/50 transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-xl bg-ember/10 text-ember flex items-center justify-center text-2xl mb-4">
+                                        <i class="ph-bold ph-bowl-food"></i>
+                                    </div>
+                                    <h3 class="font-display font-bold text-2xl uppercase text-white">Nutrition Coaching</h3>
+                                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">Bi-weekly macro adjustments, bloodwork-informed supplementation, and sustainable meal protocols without starvation.</p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                                    <span class="text-ember font-bold text-sm">$120 / month</span>
+                                    <button onclick="bookTrainer('Nutrition Coaching')" class="text-xs font-bold uppercase text-white hover:text-ember">Start Plan →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Membership Plans with Monthly/Yearly Billing Toggle -->
+                    <div class="bg-surface rounded-3xl p-8 sm:p-12 border border-white/10">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                            <div>
+                                <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase text-white">Membership Plans</h2>
+                                <p class="text-gray-400 text-sm mt-1">Zero hidden initiation fees. Pause or upgrade anytime.</p>
+                            </div>
+
+                            <!-- Monthly / Yearly Billing Toggle -->
+                            <div class="flex items-center gap-3 bg-obsidian p-2 rounded-xl border border-white/10 self-start">
+                                <span id="billing-monthly-label" class="text-xs font-bold uppercase tracking-wider text-white px-2">Monthly</span>
+                                <button id="billing-toggle-btn" onclick="toggleBillingCycle()" class="w-14 h-7 rounded-full bg-surface border border-white/20 p-1 relative transition-colors focus:outline-none" aria-label="Toggle Billing Cycle">
+                                    <span id="billing-toggle-dot" class="block w-5 h-5 rounded-full bg-lime transform transition-transform duration-300"></span>
+                                </button>
+                                <span id="billing-yearly-label" class="text-xs font-bold uppercase tracking-wider text-gray-400 px-2">Yearly <span class="text-lime ml-1">(Save 20%)</span></span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <!-- Essential Plan -->
+                            <div class="bg-obsidian rounded-2xl p-7 border border-white/10 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-2xl uppercase text-white">Essential</h3>
+                                    <div class="mt-3 flex items-baseline gap-1">
+                                        <span class="font-display font-bold text-5xl text-white plan-price" data-monthly="49" data-yearly="39">$49</span>
+                                        <span class="text-gray-400 text-sm">/mo</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1 plan-billing-note">Billed monthly</p>
+                                    <ul class="mt-6 space-y-3 text-sm text-gray-300">
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-lime"></i> 24/7 Keycard & App Access</li>
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-lime"></i> Free Weights & Cardio Floor</li>
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-lime"></i> 1 Free Onboarding Assessment</li>
+                                    </ul>
+                                </div>
+                                <button onclick="selectMembership('Essential Plan')" class="mt-8 w-full py-3 rounded-xl bg-surface hover:bg-white/15 text-white font-display font-bold uppercase tracking-wider transition-all">Join Essential</button>
+                            </div>
+
+                            <!-- Performance Pro Plan -->
+                            <div class="bg-obsidian rounded-2xl p-7 border-2 border-lime flex flex-col justify-between relative">
+                                <span class="absolute -top-3 right-5 bg-lime text-obsidian font-display font-bold text-xs uppercase px-3 py-0.5 rounded-full">Best Value</span>
+                                <div>
+                                    <h3 class="font-display font-bold text-2xl uppercase text-lime">Performance Pro</h3>
+                                    <div class="mt-3 flex items-baseline gap-1">
+                                        <span class="font-display font-bold text-5xl text-white plan-price" data-monthly="89" data-yearly="71">$89</span>
+                                        <span class="text-gray-400 text-sm">/mo</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1 plan-billing-note">Billed monthly</p>
+                                    <ul class="mt-6 space-y-3 text-sm text-gray-200">
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-lime"></i> Unlimited Group HIIT & CrossFit</li>
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-lime"></i> Monthly InBody Composition Scan</li>
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-lime"></i> 15% Pro Shop Member Discount</li>
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-lime"></i> 2 Guest Passes Every Month</li>
+                                    </ul>
+                                </div>
+                                <button onclick="selectMembership('Performance Pro Plan')" class="mt-8 w-full py-3 rounded-xl bg-lime hover:bg-lime-hover text-obsidian font-display font-bold uppercase tracking-wider transition-all lime-glow">Join Pro</button>
+                            </div>
+
+                            <!-- Apex Athlete Plan -->
+                            <div class="bg-obsidian rounded-2xl p-7 border border-white/10 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display font-bold text-2xl uppercase text-ember">Apex Athlete</h3>
+                                    <div class="mt-3 flex items-baseline gap-1">
+                                        <span class="font-display font-bold text-5xl text-white plan-price" data-monthly="159" data-yearly="127">$159</span>
+                                        <span class="text-gray-400 text-sm">/mo</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1 plan-billing-note">Billed monthly</p>
+                                    <ul class="mt-6 space-y-3 text-sm text-gray-300">
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-ember"></i> 4 Personal Training Sessions/Mo</li>
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-ember"></i> Custom Nutrition & Macro Plan</li>
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-ember"></i> Unlimited Cold Plunge & Sauna</li>
+                                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-ember"></i> Dedicated Private Locker</li>
+                                    </ul>
+                                </div>
+                                <button onclick="selectMembership('Apex Athlete Plan')" class="mt-8 w-full py-3 rounded-xl bg-surface hover:bg-ember text-white font-display font-bold uppercase tracking-wider transition-all">Join Apex</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: GYM PRO SHOP -->
+                <div id="shop-tab" class="hidden animate-fade-in">
+                    <!-- Category Filter Pills & Sort -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 bg-surface p-4 rounded-2xl border border-white/10">
+                        <div class="flex flex-wrap items-center gap-2" id="shop-filters">
+                            <button onclick="filterProducts('all')" data-cat="all" class="shop-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-lime text-obsidian transition-all">All Gear (8)</button>
+                            <button onclick="filterProducts('supplements')" data-cat="supplements" class="shop-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian text-gray-300 hover:text-white transition-all">Supplements</button>
+                            <button onclick="filterProducts('apparel')" data-cat="apparel" class="shop-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian text-gray-300 hover:text-white transition-all">Apparel</button>
+                            <button onclick="filterProducts('equipment')" data-cat="equipment" class="shop-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-obsidian text-gray-300 hover:text-white transition-all">Equipment</button>
+                        </div>
+
+                        <button onclick="toggleCartDrawer(true)" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-obsidian border border-lime/40 text-lime text-xs font-bold uppercase tracking-wider hover:bg-lime hover:text-obsidian transition-all">
+                            <i class="ph-bold ph-shopping-cart"></i>
+                            <span>View Cart (<span id="shop-tab-cart-count">0</span>)</span>
+                        </button>
+                    </div>
+
+                    <!-- Product Grid (Populated via JS) -->
+                    <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ========================================================= -->
+        <!-- PAGE 4: GALLERY                                           -->
+        <!-- ========================================================= -->
+        <section id="page-gallery" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-lime font-bold uppercase tracking-widest text-xs">Inside IronPulse</span>
+                        <h1 class="font-display font-bold text-4xl sm:text-6xl uppercase text-white mt-1">The Arena Gallery</h1>
+                    </div>
+
+                    <!-- Filter Buttons -->
+                    <div class="flex flex-wrap gap-2" id="gallery-filters">
+                        <button onclick="filterGallery('all')" data-gcat="all" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-lime text-obsidian transition-all">All</button>
+                        <button onclick="filterGallery('strength')" data-gcat="strength" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">Strength Zone</button>
+                        <button onclick="filterGallery('cardio')" data-gcat="cardio" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">Cardio & HIIT</button>
+                        <button onclick="filterGallery('gear')" data-gcat="gear" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">Merch & Gear</button>
+                        <button onclick="filterGallery('transformations')" data-gcat="transformations" class="gal-filter-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-surface text-gray-300 hover:text-white border border-white/10 transition-all">Transformations</button>
+                    </div>
+                </div>
+
+                <!-- Gallery Masonry/Grid (Populated via JS) -->
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+
+        <!-- ========================================================= -->
+        <!-- PAGE 5: CONTACT US                                        -->
+        <!-- ========================================================= -->
+        <section id="page-contact" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                
+                <div class="max-w-3xl mb-12">
+                    <span class="text-lime font-bold uppercase tracking-widest text-xs">Step Into The Arena</span>
+                    <h1 class="font-display font-bold text-4xl sm:text-6xl uppercase text-white mt-1">Claim Your Free Trial & Connect</h1>
+                    <p class="text-gray-400 mt-3 text-lg">Ready to experience IRONPULSE firsthand? Book a complimentary 3-day all-access pass or message our coaching & pro shop team.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Left: Interactive Contact & Free Trial Form -->
+                    <div class="lg:col-span-7 bg-surface rounded-3xl p-8 sm:p-10 border border-white/10 shadow-2xl">
+                        <h2 class="font-display font-bold text-2xl uppercase text-white mb-6 flex items-center gap-2">
+                            <i class="ph-bold ph-lightning text-lime"></i>
+                            <span>Book Free Trial / Inquiry</span>
+                        </h2>
+
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="c-name" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Full Name *</label>
+                                    <input type="text" id="c-name" required placeholder="Alex Mercer" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-lime transition-colors">
+                                </div>
+                                <div>
+                                    <label for="c-email" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Email Address *</label>
+                                    <input type="email" id="c-email" required placeholder="alex@example.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-lime transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="c-phone" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Phone Number</label>
+                                    <input type="tel" id="c-phone" placeholder="+1 (555) 234-5678" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-lime transition-colors">
+                                </div>
+                                <div>
+                                    <label for="c-interest" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Primary Goal / Interest</label>
+                                    <select id="c-interest" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white focus:outline-none focus:border-lime transition-colors">
+                                        <option value="3-Day Free Gym Trial">3-Day Free Gym Trial Pass</option>
+                                        <option value="Membership Enrollment">Membership Enrollment</option>
+                                        <option value="1-on-1 Personal Training">1-on-1 Personal Training</option>
+                                        <option value="HIIT & CrossFit Classes">HIIT & CrossFit Classes</option>
+                                        <option value="Pro Shop Bulk / Supplement Inquiry">Pro Shop / Supplement Advice</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="c-message" class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-2">Training Goals or Message *</label>
+                                <textarea id="c-message" rows="4" required placeholder="Tell us about your fitness goals, preferred training times, or questions..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-lime transition-colors"></textarea>
+                            </div>
+
+                            <!-- Validation Error Banner -->
+                            <div id="form-error-msg" class="hidden p-4 rounded-xl bg-ember/15 border border-ember text-ember text-sm font-medium flex items-center gap-2">
+                                <i class="ph-bold ph-warning-circle text-lg"></i>
+                                <span>Please enter a valid name, email address, and message.</span>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-lime hover:bg-lime-hover text-obsidian font-display font-bold text-lg uppercase tracking-wider transition-all lime-glow flex items-center justify-center gap-2">
+                                <span>Submit & Claim Pass</span>
+                                <i class="ph-bold ph-paper-plane-tilt"></i>
+                            </button>
+                        </form>
+
+                        <!-- Instant Confirmation Feedback Card -->
+                        <div id="form-success-card" class="hidden text-center py-10 space-y-4 animate-fade-in">
+                            <div class="w-16 h-16 rounded-full bg-lime/20 text-lime flex items-center justify-center text-4xl mx-auto">
+                                <i class="ph-bold ph-check-circle"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-3xl uppercase text-white">You're Locked In!</h3>
+                            <p id="form-success-details" class="text-gray-300 max-w-md mx-auto text-sm leading-relaxed"></p>
+                            <div class="p-4 rounded-xl bg-obsidian border border-lime/30 max-w-sm mx-auto">
+                                <span class="text-xs text-gray-400 uppercase tracking-widest block">Your Digital Pass Code</span>
+                                <span id="trial-pass-code" class="font-display font-bold text-2xl text-lime tracking-widest mt-1 block">IRON-8842</span>
+                            </div>
+                            <button onclick="resetContactForm()" class="mt-4 px-6 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider">Send Another Message</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Location, Hours & Stylized Map Card -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Info Cards -->
+                        <div class="bg-surface rounded-3xl p-7 border border-white/10 space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-lime/10 text-lime flex items-center justify-center text-xl shrink-0">
+                                    <i class="ph-bold ph-map-pin"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg uppercase text-white">Headquarters & Pro Shop</h3>
+                                    <p class="text-sm text-gray-400 mt-1">740 Industrial Iron Way, Suite 100<br>Downtown Athletic District, NY 10013</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-ember/10 text-ember flex items-center justify-center text-xl shrink-0">
+                                    <i class="ph-bold ph-clock"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg uppercase text-white">Facility & Store Hours</h3>
+                                    <ul class="text-sm text-gray-400 mt-1 space-y-1">
+                                        <li><span class="text-white font-medium">Gym Floor:</span> 24/7 Biometric Member Access</li>
+                                        <li><span class="text-white font-medium">Staffed & Pro Shop:</span> Mon–Fri 6AM – 10PM</li>
+                                        <li><span class="text-white font-medium">Weekends:</span> Sat–Sun 7AM – 8PM</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-lime/10 text-lime flex items-center justify-center text-xl shrink-0">
+                                    <i class="ph-bold ph-phone-call"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg uppercase text-white">Direct Dispatch</h3>
+                                    <p class="text-sm text-gray-400 mt-1">Phone: (555) 890-IRON<br>Email: coach@ironpulsegym.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Stylized Map Card -->
+                        <div class="bg-surface rounded-3xl overflow-hidden border border-white/10 relative h-64 group">
+                            <!-- Dark Grid Tactical Map Visualization -->
+                            <div class="absolute inset-0 bg-[#0E1217]" style="background-image: radial-gradient(#262E3D 1px, transparent 1px); background-size: 20px 20px;">
+                                <!-- Simulated Roads -->
+                                <div class="absolute top-1/2 left-0 right-0 h-3 bg-white/5 -rotate-6"></div>
+                                <div class="absolute top-0 bottom-0 left-1/3 w-3 bg-white/5 rotate-12"></div>
+                                <div class="absolute top-1/4 left-0 right-0 h-1.5 bg-lime/20"></div>
+                            </div>
+                            
+                            <!-- Center Pin -->
+                            <div class="relative z-10 h-full flex flex-col items-center justify-center p-6 text-center">
+                                <div class="relative">
+                                    <span class="absolute -inset-3 rounded-full bg-lime/30 animate-ping"></span>
+                                    <div class="w-12 h-12 rounded-full bg-lime text-obsidian flex items-center justify-center text-2xl shadow-lg relative">
+                                        <i class="ph-fill ph-map-pin"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-3 bg-obsidian/90 backdrop-blur-md px-4 py-2 rounded-xl border border-white/15">
+                                    <div class="font-display font-bold text-sm uppercase text-white">IRONPULSE ARENA</div>
+                                    <div class="text-[11px] text-lime">Free Member Parking Garage Rear</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-surface border-t border-white/10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-lime flex items-center justify-center text-obsidian font-bold text-lg">
+                            <i class="ph-bold ph-barbell"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl tracking-wider text-white">IRON<span class="text-lime">PULSE</span></span>
+                    </div>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Premier 24/7 strength facility, metabolic conditioning lab, and performance supplement & apparel store.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold uppercase text-white tracking-wider text-sm mb-3">Navigation</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><button onclick="navigateTo('home')" class="hover:text-lime transition-colors">Home</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-lime transition-colors">About Us & Trainers</button></li>
+                        <li><button onclick="navigateTo('services', 'services-tab')" class="hover:text-lime transition-colors">Memberships & Classes</button></li>
+                        <li><button onclick="navigateTo('gallery')" class="hover:text-lime transition-colors">Facility Gallery</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold uppercase text-white tracking-wider text-sm mb-3">Pro Shop</h4>
+                    <ul class="space-y-2 text-xs text-gray-400">
+                        <li><button onclick="navigateTo('services', 'shop-tab'); filterProducts('supplements')" class="hover:text-lime transition-colors">Whey Isolate & Pre-Workout</button></li>
+                        <li><button onclick="navigateTo('services', 'shop-tab'); filterProducts('apparel')" class="hover:text-lime transition-colors">Performance Apparel</button></li>
+                        <li><button onclick="navigateTo('services', 'shop-tab'); filterProducts('equipment')" class="hover:text-lime transition-colors">Lifting Belts & Wraps</button></li>
+                        <li><button onclick="toggleCartDrawer(true)" class="hover:text-lime transition-colors">View Shopping Cart</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold uppercase text-white tracking-wider text-sm mb-3">Join The Community</h4>
+                    <div class="flex gap-3">
+                        <button onclick="showToast('Following @IronPulseGym on Instagram')" class="w-9 h-9 rounded-lg bg-obsidian border border-white/10 flex items-center justify-center text-gray-300 hover:text-lime hover:border-lime transition-all"><i class="ph-bold ph-instagram-logo text-lg"></i></button>
+                        <button onclick="showToast('Subscribed to IronPulse YouTube')" class="w-9 h-9 rounded-lg bg-obsidian border border-white/10 flex items-center justify-center text-gray-300 hover:text-lime hover:border-lime transition-all"><i class="ph-bold ph-youtube-logo text-lg"></i></button>
+                        <button onclick="showToast('Joined IronPulse Strava Club')" class="w-9 h-9 rounded-lg bg-obsidian border border-white/10 flex items-center justify-center text-gray-300 hover:text-lime hover:border-lime transition-all"><i class="ph-bold ph-sneaker-move text-lg"></i></button>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-4">© 2026 IRONPULSE GYM & SHOP. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ==================== SLIDE-OUT SHOPPING CART DRAWER ==================== -->
+    <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-surface border-l border-white/15 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="ph-bold ph-shopping-bag text-lime text-2xl"></i>
+                <h2 class="font-display font-bold text-2xl uppercase text-white">Your Gear Bag</h2>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-lg bg-obsidian text-gray-400 hover:text-white">
+                <i class="ph-bold ph-x text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Checkout Footer -->
+        <div class="p-6 border-t border-white/10 bg-obsidian space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-gray-400">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <span>Shipping</span>
+                    <span class="text-lime font-medium">FREE (Member Perk)</span>
+                </div>
+                <div class="flex justify-between text-lg font-display font-bold text-white pt-2 border-t border-white/10">
+                    <span>Total</span>
+                    <span id="cart-total" class="text-lime">$0.00</span>
+                </div>
+            </div>
+
+            <button id="checkout-btn" onclick="simulateCheckout()" disabled class="w-full py-4 rounded-xl bg-lime disabled:bg-gray-700 disabled:text-gray-400 hover:bg-lime-hover text-obsidian font-display font-bold text-lg uppercase tracking-wider transition-all flex items-center justify-center gap-2">
+                <span>Complete Order</span>
+                <i class="ph-bold ph-lock-key"></i>
+            </button>
+        </div>
+    </aside>
+
+
+    <!-- ==================== GALLERY LIGHTBOX MODAL ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-surface rounded-2xl overflow-hidden border border-white/15 shadow-2xl animate-fade-in">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-obsidian/80 text-white hover:bg-lime hover:text-obsidian flex items-center justify-center transition-colors">
+                <i class="ph-bold ph-x text-xl"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Gallery Preview" class="w-full max-h-[72vh] object-cover">
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-surface">
+                <div>
+                    <span id="lightbox-cat" class="text-xs font-bold uppercase tracking-widest text-lime">Category</span>
+                    <h3 id="lightbox-title" class="font-display font-bold text-2xl uppercase text-white mt-0.5">Image Title</h3>
+                </div>
+                <p id="lightbox-desc" class="text-sm text-gray-400 max-w-md">Description</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-surface border border-lime/50 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+            <i class="ph-bold ph-check-circle text-lime text-xl"></i>
+            <span id="toast-message" class="text-sm font-medium">Action completed</span>
+        </div>
+    </div>
+
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        // -------------------- 1. DATA REPOSITORY --------------------
+        const productsData = [
+            {
+                id: 1,
+                name: "HYDRO-WHEY ISOLATE (2LB)",
+                category: "supplements",
+                price: 54.99,
+                badge: "28g Protein",
+                desc: "Ultra-pure cold-filtered whey isolate. Zero sugar, rapid muscle synthesis.",
+                image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=600&q=80",
+                featured: true
+            },
+            {
+                id: 2,
+                name: "IGNITE X-TREME PRE-WORKOUT",
+                category: "supplements",
+                price: 42.99,
+                badge: "Best Seller",
+                desc: "6g L-Citrulline, 3.2g Beta-Alanine & 250mg natural caffeine for razor focus.",
+                image: "https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=600&q=80",
+                featured: false
+            },
+            {
+                id: 3,
+                name: "STEALTH OVERSIZED PUMP TEE",
+                category: "apparel",
+                price: 36.00,
+                badge: "Heavy Cotton",
+                desc: "260 GSM heavyweight washed obsidian cotton with acid-lime back typography.",
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+                featured: true
+            },
+            {
+                id: 4,
+                name: "PRO 10MM LEVER LIFTING BELT",
+                category: "equipment",
+                price: 89.99,
+                badge: "IPF Approved",
+                desc: "Full-grain vegetable-tanned suede leather with matte black alloy quick-lever.",
+                image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80",
+                featured: true
+            },
+            {
+                id: 5,
+                name: "MICRONIZED CREATINE MONOHYDRATE",
+                category: "supplements",
+                price: 29.99,
+                badge: "60 Servings",
+                desc: "Pharmaceutical-grade 5g pure creatine monohydrate for explosive ATP power.",
+                image: "https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=600&q=80",
+                featured: false
+            },
+            {
+                id: 6,
+                name: "APEX COMPRESSION SHORTS",
+                category: "apparel",
+                price: 44.00,
+                badge: "4-Way Stretch",
+                desc: "Sweat-wicking second-skin fit with hidden zippered phone pocket.",
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80",
+                featured: false
+            },
+            {
+                id: 7,
+                name: "KEVLAR FIGURE-8 LIFTING STRAPS",
+                category: "equipment",
+                price: 24.50,
+                badge: "1000lb Rated",
+                desc: "Reinforced stitching and neoprene wrist padding for heavy deadlift pulls.",
+                image: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80",
+                featured: false
+            },
+            {
+                id: 8,
+                name: "CARBON INSULATED SHAKER (28OZ)",
+                category: "equipment",
+                price: 22.00,
+                badge: "Leak-Proof",
+                desc: "Double-wall vacuum stainless steel shaker with internal vortex mixer.",
+                image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",
+                featured: false
+            }
+        ];
+
+        const galleryData = [
+            {
+                id: 1,
+                title: "The Iron Pit Rack Row",
+                category: "strength",
+                catLabel: "Strength Zone",
+                desc: "16 competition-calibrated Eleiko combo racks and oak deadlift platforms.",
+                image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 2,
+                title: "Metabolic Turf Sprints",
+                category: "cardio",
+                catLabel: "Cardio & HIIT",
+                desc: "Evening HIIT conditioning squad pushing weighted sleds on our 50-yard turf.",
+                image: "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 3,
+                title: "IronPulse Pro Shop Bar",
+                category: "gear",
+                catLabel: "Merch & Gear",
+                desc: "Full lineup of lab-tested isolates, pre-workouts, and heavyweight apparel.",
+                image: "https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 4,
+                title: "16-Week Recomp: Liam K.",
+                category: "transformations",
+                catLabel: "Transformations",
+                desc: "Dropped 22 lbs body fat while adding 65 lbs to his competition deadlift.",
+                image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 5,
+                title: "Heavy Dumbbell Sanctuary",
+                category: "strength",
+                catLabel: "Strength Zone",
+                desc: "Custom urethane dumbbells ranging from 5 lbs up to 150 lbs.",
+                image: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 6,
+                title: "Assault Bike Finisher",
+                category: "cardio",
+                catLabel: "Cardio & HIIT",
+                desc: "Saturday morning Engine Room calorie-burn challenge.",
+                image: "https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 7,
+                title: "Custom Lever Belts & Wraps",
+                category: "gear",
+                catLabel: "Merch & Gear",
+                desc: "IPF-spec suede powerlifting belts and Kevlar wrist wraps in stock.",
+                image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 8,
+                title: "12-Week Athletic Prep: Sofia M.",
+                category: "transformations",
+                catLabel: "Transformations",
+                desc: "Completed first HYROX race podium finish with Coach Elena's conditioning protocol.",
+                image: "https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 9,
+                title: "Late Night Iron Session",
+                category: "strength",
+                catLabel: "Strength Zone",
+                desc: "24/7 biometric access lets night-shift athletes train without compromise.",
+                image: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=80"
+            }
+        ];
+
+        // State
+        let cart = [];
+        let isYearlyBilling = false;
+        let currentShopCategory = 'all';
+        let currentGalleryCategory = 'all';
+
+        // -------------------- 2. NAVIGATION & VIEW ROUTING --------------------
+        function navigateTo(pageId, subTab = null) {
+            // Hide all views
+            document.querySelectorAll('.page-view').forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // Show target view
+            const targetView = document.getElementById(`page-${pageId}`);
+            if (targetView) {
+                targetView.classList.add('active');
+            }
+
+            // Update Desktop Nav active states
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('text-lime', 'bg-white/5');
+                    link.classList.remove('text-gray-300');
+                } else {
+                    link.classList.remove('text-lime', 'bg-white/5');
+                    link.classList.add('text-gray-300');
+                }
+            });
+
+            // Update Mobile Nav active states
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('text-lime', 'bg-white/5');
+                    link.classList.remove('text-gray-300');
+                } else {
+                    link.classList.remove('text-lime', 'bg-white/5');
+                    link.classList.add('text-gray-300');
+                }
+            });
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+
+            // Handle sub-tab switching on Services & Shop page
+            if (pageId === 'services' && subTab) {
+                switchServiceShopTab(subTab);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.replace('ph-x', 'ph-list');
+            } else {
+                icon.classList.replace('ph-list', 'ph-x');
+            }
+        }
+
+        // -------------------- 3. SERVICES & SHOP TABS --------------------
+        function switchServiceShopTab(tabId) {
+            const servicesTab = document.getElementById('services-tab');
+            const shopTab = document.getElementById('shop-tab');
+            const servicesBtn = document.getElementById('services-tab-btn');
+            const shopBtn = document.getElementById('shop-tab-btn');
+
+            if (tabId === 'services-tab') {
+                servicesTab.classList.remove('hidden');
+                shopTab.classList.add('hidden');
+                
+                servicesBtn.classList.add('bg-lime', 'text-obsidian', 'shadow-md');
+                servicesBtn.classList.remove('text-gray-300');
+                
+                shopBtn.classList.remove('bg-lime', 'text-obsidian', 'shadow-md');
+                shopBtn.classList.add('text-gray-300');
+            } else {
+                shopTab.classList.remove('hidden');
+                servicesTab.classList.add('hidden');
+
+                shopBtn.classList.add('bg-lime', 'text-obsidian', 'shadow-md');
+                shopBtn.classList.remove('text-gray-300');
+
+                servicesBtn.classList.remove('bg-lime', 'text-obsidian', 'shadow-md');
+                servicesBtn.classList.add('text-gray-300');
+            }
+        }
+
+        // Monthly / Yearly Billing Toggle
+        function toggleBillingCycle() {
+            isYearlyBilling = !isYearlyBilling;
+            const dot = document.getElementById('billing-toggle-dot');
+            const monthlyLabel = document.getElementById('billing-monthly-label');
+            const yearlyLabel = document.getElementById('billing-yearly-label');
+
+            if (isYearlyBilling) {
+                dot.classList.add('translate-x-7');
+                yearlyLabel.classList.replace('text-gray-400', 'text-white');
+                monthlyLabel.classList.replace('text-white', 'text-gray-400');
+            } else {
+                dot.classList.remove('translate-x-7');
+                monthlyLabel.classList.replace('text-gray-400', 'text-white');
+                yearlyLabel.classList.replace('text-white', 'text-gray-400');
+            }
+
+            // Update prices
+            document.querySelectorAll('.plan-price').forEach(el => {
+                const price = isYearlyBilling ? el.dataset.yearly : el.dataset.monthly;
+                el.textContent = `$${price}`;
+            });
+
+            document.querySelectorAll('.plan-billing-note').forEach(note => {
+                note.textContent = isYearlyBilling ? 'Billed annually (20% off)' : 'Billed monthly';
+            });
+        }
+
+        // Quick-fill Contact Form from Membership or Trainer CTA
+        function selectMembership(planName) {
+            navigateTo('contact');
+            const interestSelect = document.getElementById('c-interest');
+            const messageBox = document.getElementById('c-message');
+            interestSelect.value = 'Membership Enrollment';
+            messageBox.value = `Hi IRONPULSE team, I'd like to enroll in the ${planName} (${isYearlyBilling ? 'Annual' : 'Monthly'} billing). Please send onboarding details!`;
+            showToast(`Selected ${planName}`);
+        }
+
+        function bookTrainer(trainerOrService) {
+            navigateTo('contact');
+            const interestSelect = document.getElementById('c-interest');
+            const messageBox = document.getElementById('c-message');
+            interestSelect.value = '1-on-1 Personal Training';
+            messageBox.value = `Hello! I would like to schedule a session / consultation with ${trainerOrService}.`;
+            showToast(`Booking inquiry started for ${trainerOrService}`);
+        }
+
+        // -------------------- 4. SHOP RENDERING & CART LOGIC --------------------
+        function createProductCardHTML(product) {
+            return `
+                <div class="bg-surface rounded-2xl overflow-hidden border border-white/10 hover:border-lime/50 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-56 overflow-hidden bg-obsidian">
+                            <img src="${product.image}" 
+                                 onerror="this.src='https://placehold.co/600x400/14181F/CCFF00?text=${encodeURIComponent(product.name)}'" 
+                                 alt="${product.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur-md border border-white/15 text-lime text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg">
+                                ${product.badge}
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[11px] uppercase tracking-widest text-gray-400 font-semibold">${product.category}</span>
+                            <h3 class="font-display font-bold text-xl uppercase text-white mt-1 leading-snug">${product.name}</h3>
+                            <p class="text-xs text-gray-400 mt-2 line-clamp-2">${product.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-white/5">
+                        <span class="font-display font-bold text-2xl text-white">$${product.price.toFixed(2)}</span>
+                        <button onclick="addToCart(${product.id})" class="px-4 py-2.5 rounded-xl bg-lime hover:bg-lime-hover text-obsidian font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 active:scale-95">
+                            <i class="ph-bold ph-plus"></i>
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFeaturedProducts() {
+            const container = document.getElementById('home-featured-products');
+            const featured = productsData.filter(p => p.featured);
+            container.innerHTML = featured.map(createProductCardHTML).join('');
+        }
+
+        function filterProducts(category) {
+            currentShopCategory = category;
+
+            // Update filter button UI
+            document.querySelectorAll('.shop-filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.add('bg-lime', 'text-obsidian');
+                    btn.classList.remove('bg-obsidian', 'text-gray-300');
+                } else {
+                    btn.classList.remove('bg-lime', 'text-obsidian');
+                    btn.classList.add('bg-obsidian', 'text-gray-300');
+                }
+            });
+
+            const grid = document.getElementById('shop-products-grid');
+            const filtered = category === 'all' 
+                ? productsData 
+                : productsData.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(createProductCardHTML).join('');
+        }
+
+        function addToCart(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`Added "${product.name}" to bag`);
+        }
+
+        function updateCartQuantity(productId, delta) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].qty += delta;
+            if (cart[itemIndex].qty <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Update Badges
+            document.getElementById('cart-badge').textContent = totalItems;
+            const shopTabCount = document.getElementById('shop-tab-cart-count');
+            if (shopTabCount) shopTabCount.textContent = totalItems;
+
+            // Update Totals
+            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `$${subtotal.toFixed(2)}`;
+
+            const checkoutBtn = document.getElementById('checkout-btn');
+            checkoutBtn.disabled = cart.length === 0;
+
+            // Render Drawer Items
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-gray-400">
+                        <i class="ph-bold ph-shopping-bag text-5xl text-gray-600 mb-3"></i>
+                        <p class="font-display uppercase text-lg text-white">Your Gear Bag is Empty</p>
+                        <p class="text-xs text-gray-400 mt-1 max-w-xs">Fuel your training with lab-grade supplements, apparel, and lifting gear.</p>
+                        <button onclick="toggleCartDrawer(false); navigateTo('services', 'shop-tab')" class="mt-6 px-5 py-2.5 rounded-xl bg-lime text-obsidian font-display font-bold text-xs uppercase tracking-wider">Browse Pro Shop</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex gap-4 bg-obsidian p-3.5 rounded-2xl border border-white/10 items-center">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                    <div class="flex-grow min-w-0">
+                        <h4 class="font-display font-bold text-sm uppercase text-white truncate">${item.name}</h4>
+                        <div class="text-lime font-bold text-sm mt-0.5">$${(item.price * item.qty).toFixed(2)}</div>
+                        <div class="flex items-center gap-3 mt-2">
+                            <div class="inline-flex items-center bg-surface rounded-lg border border-white/10">
+                                <button onclick="updateCartQuantity(${item.id}, -1)" class="px-2.5 py-1 text-gray-300 hover:text-white font-bold">-</button>
+                                <span class="px-2 text-xs font-bold text-white">${item.qty}</span>
+                                <button onclick="updateCartQuantity(${item.id}, 1)" class="px-2.5 py-1 text-gray-300 hover:text-white font-bold">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="text-xs text-gray-500 hover:text-ember transition-colors">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-drawer-backdrop');
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        function simulateCheckout() {
+            if (cart.length === 0) return;
+            const orderTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0).toFixed(2);
+            cart = [];
+            updateCartUI();
+            toggleCartDrawer(false);
+            showToast(`Order confirmed ($${orderTotal})! Ready for pickup or express dispatch.`);
+        }
+
+        // -------------------- 5. GALLERY & LIGHTBOX --------------------
+        function filterGallery(category) {
+            currentGalleryCategory = category;
+
+            document.querySelectorAll('.gal-filter-btn').forEach(btn => {
+                if (btn.dataset.gcat === category) {
+                    btn.classList.add('bg-lime', 'text-obsidian');
+                    btn.classList.remove('bg-surface', 'text-gray-300');
+                } else {
+                    btn.classList.remove('bg-lime', 'text-obsidian');
+                    btn.classList.add('bg-surface', 'text-gray-300');
+                }
+            });
+
+            const grid = document.getElementById('gallery-grid');
+            const items = category === 'all' 
+                ? galleryData 
+                : galleryData.filter(g => g.category === category);
+
+            grid.innerHTML = items.map(item => `
+                <div onclick="openLightbox(${item.id})" class="group relative rounded-2xl overflow-hidden bg-surface border border-white/10 cursor-pointer h-72">
+                    <img src="${item.image}" 
+                         onerror="this.src='https://placehold.co/800x600/14181F/CCFF00?text=${encodeURIComponent(item.title)}'" 
+                         alt="${item.title}" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian/80 text-white group-hover:bg-lime group-hover:text-obsidian flex items-center justify-center transition-colors">
+                        <i class="ph-bold ph-arrows-out-simple"></i>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-lime">${item.catLabel}</span>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mt-0.5">${item.title}</h3>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLightbox(id) {
+            const item = galleryData.find(g => g.id === id);
+            if (!item) return;
+
+            document.getElementById('lightbox-img').src = item.image;
+            document.getElementById('lightbox-cat').textContent = item.catLabel;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.desc;
+
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // -------------------- 6. CONTACT FORM VALIDATION --------------------
+        function handleContactSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('c-name').value.trim();
+            const email = document.getElementById('c-email').value.trim();
+            const interest = document.getElementById('c-interest').value;
+            const message = document.getElementById('c-message').value.trim();
+            const errorBanner = document.getElementById('form-error-msg');
+
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            if (!name || !emailValid || !message) {
+                errorBanner.classList.remove('hidden');
+                return;
+            }
+
+            errorBanner.classList.add('hidden');
+
+            // Generate random pass code
+            const randomCode = 'IRON-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('trial-pass-code').textContent = randomCode;
+            document.getElementById('form-success-details').textContent = 
+                `Thanks, ${name}! We've sent confirmation details for "${interest}" to ${email}. Show your pass code at the front desk anytime.`;
+
+            document.getElementById('contact-form').classList.add('hidden');
+            document.getElementById('form-success-card').classList.remove('hidden');
+            showToast('Inquiry submitted successfully!');
+        }
+
+        function resetContactForm() {
+            document.getElementById('contact-form').reset();
+            document.getElementById('contact-form').classList.remove('hidden');
+            document.getElementById('form-success-card').classList.add('hidden');
+        }
+
+        // -------------------- 7. TOAST UTILITY --------------------
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // -------------------- 8. INITIALIZATION --------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFeaturedProducts();
+            filterProducts('all');
+            filterGallery('all');
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
